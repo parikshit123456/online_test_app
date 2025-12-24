@@ -2,9 +2,11 @@ from flask import Flask, render_template, request, redirect, session, flash
 from werkzeug.security import generate_password_hash, check_password_hash
 from db_config import get_db_connection
 
-app = Flask(__name__)
-app.secret_key = "secret123"
+import os
+from flask import Flask
 
+app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY", "fallback-secret")
 
 # ---------------- USER LOGIN ----------------
 @app.route('/', methods=['GET', 'POST'])
@@ -407,4 +409,5 @@ def logout():
 # ---------------- RUN APP ----------------
 if __name__ == "__main__":
     app.run()
+
 
