@@ -1,0 +1,537 @@
+/* ---------- Global Styles ---------- */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- Container ---------- */
+.container {
+    width: 400px;
+    margin: 80px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* Wider container (Test & Admin pages) */
+.wide {
+    width: 1000px;
+}
+
+/* ---------- Headings ---------- */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* ---------- Inputs & Buttons ---------- */
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+/* ---------- Buttons ---------- */
+button {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* Danger button (Logout, Delete etc.) */
+.danger.small-btn {
+    background: #dc2626;
+}
+
+/* ---------- Input Focus ---------- */
+input:focus {
+    outline: none;
+    border: 1px solid #2563eb;
+}
+
+/* ---------- Question Card ---------- */
+.card {
+    background: #ffffff;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+/* ---------- Links ---------- */
+.link {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.link a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.link a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Responsive Design ---------- */
+@media (max-width: 768px) {
+    .container,
+    .wide {
+        width: 90%;
+        margin: 40px auto;
+    }
+}
+
+/* ---------- Test Page Styles ---------- */
+
+.test-container {
+    padding-top: 20px;
+}
+
+/* Header with timer */
+.test-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.timer-box {
+    background: #1e40af;
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Question card */
+.question-card {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* Question text */
+.question-title {
+    font-weight: bold;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+/* Options */
+.option {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border: 1px solid #e5e7eb;
+    transition: background 0.2s ease, border 0.2s ease;
+}
+
+.option input {
+    width: auto;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #eef2ff;
+    border-color: #2563eb;
+}
+
+/* Submit section */
+.submit-box {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.submit-btn {
+    width: 200px;
+    font-size: 16px;
+    padding: 12px;
+}
+
+/* ---------- Result History Table ---------- */
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.history-table th,
+.history-table td {
+    border: 1px solid #e5e7eb;
+    padding: 10px;
+    text-align: center;
+}
+
+.history-table th {
+    background: #2563eb;
+    color: white;
+}
+
+.history-table tr:nth-child(even) {
+    background: #f9fafb;
+}
+
+
+.question-card {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+/* IMPORTANT: Fix width mismatch everywhere */
+* {
+    box-sizing: border-box;
+}
+
+/* Backgrounds */
+.user-bg {
+    background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+    min-height: 100vh;
+}
+
+.admin-bg {
+    background: linear-gradient(135deg, #020617, #0f172a);
+    min-height: 100vh;
+}
+
+/* Shared auth container */
+.auth-container {
+    width: 380px;
+    margin: 120px auto;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* User login card */
+.user-login {
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* Admin login card */
+.admin-login {
+    background: #020617;
+    color: #ffffff;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    border: 1px solid #1e293b;
+}
+
+/* Titles */
+.auth-container h2 {
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 14px;
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+/* 🔑 INPUTS & BUTTONS — SAME WIDTH GUARANTEED */
+.auth-container input,
+.auth-container button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    display: block;
+}
+
+/* Inputs */
+.auth-container input {
+    border: 1px solid #cbd5f5;
+}
+
+/* Admin input override */
+.admin-login input {
+    background: #020617;
+    border: 1px solid #334155;
+    color: #ffffff;
+}
+
+/* Input focus */
+.auth-container input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* Buttons */
+.auth-container button {
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    transition: opacity 0.2s ease;
+}
+
+.auth-container button:hover {
+    opacity: 0.9;
+}
+
+/* User button */
+.user-login button {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* Admin button */
+.admin-login button {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+/* Error message */
+.error {
+    color: #dc2626;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Mobile responsive */
+@media (max-width: 500px) {
+    .auth-container {
+        width: 90%;
+        margin: 80px auto;
+    }
+}
+
+
+.question-card p {
+    margin: 5px 0;
+}
+
+/* ================= ADMIN DASHBOARD (FINAL POLISH) ================= */
+
+/* Master container */
+.admin-shell {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #f8fafc;
+    border-radius: 14px;
+}
+
+/* Header */
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.admin-header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+/* Small button */
+.small-btn {
+    padding: 8px 14px;
+    font-size: 14px;
+}
+
+/* ================= CARDS ROW ================= */
+
+.cards-row {
+    display: flex;
+    gap: 30px;              /* More breathing space */
+    margin-bottom: 25px;
+    align-items: flex-start;
+}
+
+/* Admin actions card */
+.admin-actions {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    gap: 12px;
+    width: 730px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    margin-top: 82px;
+}
+
+/* Admin action buttons – professional look */
+.admin-actions button {
+    width: 222px;
+    padding: 12px;
+    font-size: 14px;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+}
+
+.admin-actions button:hover {
+    opacity: 0.9;
+}
+
+/* Top scorers card – shifted right & balanced */
+.stats-card {
+    margin-right: auto;      /* 👈 THIS pushes it to the right */
+    background: #1e293b;
+    color: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    width: 320px;
+}
+
+.stats-card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.stats-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.stats-card li {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 14px;
+}
+
+/* Score badge */
+.score-badge {
+    background: #22c55e;
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* ================= FILTER BAR ================= */
+
+.filter-card {
+    background: #ffffff;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.filter-card form {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Inputs get MORE space */
+.filter-card input {
+    flex: 1;                /* 👈 inputs grow */
+    padding: 10px;
+}
+
+/* Search button stays compact */
+.filter-card button {
+    flex: 0 0 120px;        /* 👈 fixed width */
+    padding: 12px;
+    font-size: 14px;
+}
+
+/* ================= TABLE CARD ================= */
+
+.table-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.table-card h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* Score pill */
+.score-pill {
+    background: #e0e7ff;
+    color: #1e3a8a;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* ================= PAGINATION ================= */
+
+.pagination {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.pagination a {
+    margin: 0 5px;
+    padding: 6px 12px;
+    background: #e5e7eb;
+    color: #000;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.pagination a.active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+    .cards-row {
+        flex-direction: column;
+    }
+
+    .admin-actions,
+    .stats-card {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .filter-card form {
+        flex-direction: column;
+    }
+
+    .filter-card button {
+        width: 100%;
+    }
+}

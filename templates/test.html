@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Test</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container wide test-container">
+
+    <!-- Header -->
+    <div class="test-header">
+        <h2>Online Test</h2>
+        <div class="timer-box">
+            ⏱ Time Left: <span id="timer">20:00</span>
+        </div>
+    </div>
+
+    <form method="POST" id="examForm">
+
+        {% for q in questions %}
+        <div class="question-card">
+            <div class="question-title">
+                Q{{ loop.index }}. {{ q.question }}
+            </div>
+
+            <label class="option">
+                <input type="radio" name="{{ q.id }}" value="1">
+                <span>{{ q.option1 }}</span>
+            </label>
+
+            <label class="option">
+                <input type="radio" name="{{ q.id }}" value="2">
+                <span>{{ q.option2 }}</span>
+            </label>
+
+            <label class="option">
+                <input type="radio" name="{{ q.id }}" value="3">
+                <span>{{ q.option3 }}</span>
+            </label>
+
+            <label class="option">
+                <input type="radio" name="{{ q.id }}" value="4">
+                <span>{{ q.option4 }}</span>
+            </label>
+        </div>
+        {% endfor %}
+
+        <div class="submit-box">
+            <button type="submit" class="submit-btn">Submit Test</button>
+        </div>
+
+    </form>
+</div>
+
+<script src="{{ url_for('static', filename='js/timer.js') }}"></script>
+</body>
+</html>

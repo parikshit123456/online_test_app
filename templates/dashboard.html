@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>User Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h2>Student Dashboard</h2>
+
+      <form action="/test">
+        <button type="submit">Start Test</button>
+      </form>
+
+      <form action="/history">
+        <button type="submit">View Result History</button>
+      </form>
+
+      <form action="/logout">
+        <button type="submit" class="danger">Logout</button>
+      </form>
+    </div>
+  </body>
+</html>

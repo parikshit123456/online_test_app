@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Questions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container wide">
+    <h2>Manage Questions</h2>
+
+    <!-- Add Question Card -->
+    <div class="question-card">
+        <h3>Add New Question</h3>
+
+        <form method="POST">
+            <input type="text" name="question" placeholder="Question" required>
+
+            <input type="text" name="o1" placeholder="Option 1" required>
+            <input type="text" name="o2" placeholder="Option 2" required>
+            <input type="text" name="o3" placeholder="Option 3" required>
+            <input type="text" name="o4" placeholder="Option 4" required>
+
+            <input type="number" name="correct" placeholder="Correct Option (1-4)" required>
+
+            <button type="submit">Add Question</button>
+        </form>
+    </div>
+
+    <!-- Questions Table -->
+    <h3 style="margin-top:30px;">All Questions</h3>
+
+    {% if questions %}
+    <table class="history-table">
+        <tr>
+            <th>No</th>
+            <th>Question</th>
+            <th>Correct</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for q in questions %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ q.question }}</td>
+            <td>{{ q.correct_option }}</td>
+            <td>
+                <a href="/admin/question/edit/{{ q.id }}">✍🏻</a> |
+                <a href="/admin/question/delete/{{ q.id }}"
+                   onclick="return confirm('Delete this question?')">🗑️</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>No questions added yet.</p>
+    {% endif %}
+
+    <div style="text-align:center; margin-top:20px;">
+        <form action="/admin/dashboard">
+            <button type="submit">Back to Dashboard</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

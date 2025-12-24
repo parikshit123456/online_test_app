@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container wide">
+    <h2>Test Result</h2>
+    <h3>Your Score: {{ score }}</h3>
+
+    {% for d in details %}
+    <div class="question-card">
+
+        <p><b>{{ loop.index }}. {{ d.question }}</b></p>
+
+        {% for opt in d.options %}
+            {% set opt_index = loop.index|string %}
+
+            {% if opt_index == d.correct_answer %}
+                <p style="color:green;">✔ {{ opt }} (Correct Answer)</p>
+            {% elif opt_index == d.user_answer %}
+                <p style="color:red;">✖ {{ opt }} (Your Answer)</p>
+            {% else %}
+                <p>{{ opt }}</p>
+            {% endif %}
+
+        {% endfor %}
+
+        {% if d.is_correct %}
+            <p style="color:green;"><b>Status:</b> Correct</p>
+        {% else %}
+            <p style="color:red;"><b>Status:</b> Wrong</p>
+        {% endif %}
+
+    </div>
+    {% endfor %}
+
+    <div style="text-align:center; margin-top:20px;">
+        <form action="/dashboard">
+            <button type="submit">Back to Dashboard</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

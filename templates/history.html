@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Result History</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container wide">
+      <h2>My Test History</h2>
+
+      {% if results %}
+      <table class="history-table">
+        <tr>
+          <th>No</th>
+          <th>Score (Out of {{ total_questions }})</th>
+          <th>Date</th>
+          <th>Time</th>
+        </tr>
+
+        {% for r in results %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ r.score }} / {{ total_questions }}</td>
+          <td>{{ r.created_at.strftime('%d-%m-%Y') }}</td>
+          <td>{{ r.created_at.strftime('%I:%M %p') }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+
+      {% else %}
+      <p style="text-align: center">No test attempts yet.</p>
+      {% endif %}
+
+      <div style="text-align: center; margin-top: 20px">
+        <form action="/dashboard">
+          <button type="submit">Back to Dashboard</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

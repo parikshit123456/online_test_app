@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Question</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container wide">
+    <h2>Edit Question</h2>
+
+    <form method="POST">
+        <input type="text" name="question" value="{{ q.question }}" required>
+
+        <input type="text" name="o1" value="{{ q.option1 }}" required>
+        <input type="text" name="o2" value="{{ q.option2 }}" required>
+        <input type="text" name="o3" value="{{ q.option3 }}" required>
+        <input type="text" name="o4" value="{{ q.option4 }}" required>
+
+        <input type="number" name="correct" value="{{ q.correct_option }}" required>
+
+        <button type="submit">Update Question</button>
+    </form>
+
+    <div style="text-align:center; margin-top:20px;">
+        <form action="/admin/questions">
+            <button type="submit">Cancel</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

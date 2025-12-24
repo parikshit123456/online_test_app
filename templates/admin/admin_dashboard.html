@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Admin Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- SINGLE MASTER CONTAINER -->
+    <div class="admin-shell">
+        <h1>Admin Dashboard</h1>
+      <!-- Header -->
+      <!-- Cards Row -->
+      <div class="cards-row">
+        <div class="stats-card">
+          <h3>🏆 Top Scorers</h3>
+          <ul>
+            {% for t in top_scorers %}
+            <li>
+              <span>{{ t.name }}</span>
+              <span class="score-badge"
+                >{{ t.max_score }} / {{ total_questions }}</span
+              >
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <!-- Action Buttons -->
+        <div class="admin-actions">
+          <form action="/admin/questions">
+            <button>Manage Questions</button>
+          </form>
+          <form action="/admin/export">
+            <button>Export Excel</button>
+          </form>
+          <form action="/logout">
+          <button class="danger small-btn">Logout</button>
+          </form>
+        </div>
+      </div>
+      <!-- Filters -->
+      <div class="filter-card">
+        <form method="GET">
+          <input
+            type="text"
+            name="name"
+            placeholder="Search by Name"
+            value="{{ search_name }}"
+          />
+          <input
+            type="text"
+            name="email"
+            placeholder="Search by Email"
+            value="{{ search_email }}"
+          />
+          <button type="submit">Search</button>
+        </form>
+      </div>
+
+      <!-- Results Table -->
+      <div class="table-card">
+        <h3>All Students Results</h3>
+
+        <table class="history-table">
+          <tr>
+            <th>No</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Score (Out of {{ total_questions }})</th>
+            <th>Date</th>
+          </tr>
+
+          {% for r in results %}
+          <tr>
+            <td>{{ loop.index + (page-1)*5 }}</td>
+            <td>{{ r.name }}</td>
+            <td>{{ r.email }}</td>
+            <td>
+              <span class="score-pill"
+                >{{ r.score }} / {{ total_questions }}</span
+              >
+            </td>
+            <td>{{ r.created_at.strftime('%d-%m-%Y %I:%M %p') }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          {% for p in range(1, total_pages+1) %}
+          <a
+            href="?page={{ p }}&email={{ search_email }}&name={{ search_name }}"
+            class="{% if p == page %}active{% endif %}"
+          >
+            {{ p }}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
